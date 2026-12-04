@@ -79,6 +79,7 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 fs.writeFileSync(STORE, JSON.stringify(store));
 const payload = {
   generatedAt: new Date().toISOString(),
+  user: os.userInfo().username,
   turns: Object.values(store.turns).sort((a, b) => a.t.localeCompare(b.t)),
   snapshots: Object.entries(store.snapshots)
     .map(([t, v]) => ({ t, ...v }))
