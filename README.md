@@ -19,4 +19,4 @@ Every page reload re-reads your own Kiro files, so each person sees only their o
 Generated data is kept in `data/` (git-ignored) and merged on each run, so history survives Kiro deleting old logs.
 
 ---
-Made with ?? from Navigate360
+Made with ❤️ from Navigate360
