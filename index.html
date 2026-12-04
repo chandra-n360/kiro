@@ -119,13 +119,12 @@ function render() {
 
   $('daily').innerHTML = barChart(days, target);
   $('cum').innerHTML = lineChart(days, past);
-  $('tbl').innerHTML = '<tr><th>Date</th><th>Day</th><th>Turns</th><th>Credits</th><th>vs target</th><th>Cumulative</th><th>Status</th></tr>' +
+  $('tbl').innerHTML = '<tr><th>Date</th><th>Day</th><th>Turns</th><th>Credits</th><th>Cumulative</th><th>Status</th></tr>' +
     days.map(d => {
       const name = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.dow];
       const miss = !d.weekend && !d.future && !d.today && d.c === 0;
       let st = d.future ? '' : d.weekend ? (d.c ? 'weekend use' : '') : miss ? 'NO USAGE' : d.today ? (d.c ? 'today' : 'today, not used yet') : d.c >= target ? 'on target' : 'below target';
-      const diff = d.weekend || d.future ? '' : (d.c - target >= 0 ? '+' : '') + fmt(d.c - target);
-      return `<tr class="${d.weekend ? 'we' : ''} ${miss ? 'miss' : ''} ${d.future ? 'future' : ''}"><td>${d.k}</td><td>${name}</td><td>${d.future ? '' : d.turns}</td><td>${d.future ? '' : fmt(d.c)}</td><td>${diff}</td><td>${d.future ? '' : fmt(d.cum)}</td><td>${st}</td></tr>`;
+      return `<tr class="${d.weekend ? 'we' : ''} ${miss ? 'miss' : ''} ${d.future ? 'future' : ''}"><td>${d.k}</td><td>${name}</td><td>${d.future ? '' : d.turns}</td><td>${d.future ? '' : fmt(d.c)}</td><td>${d.future ? '' : fmt(d.cum)}</td><td>${st}</td></tr>`;
     }).join('');
   const gap = official ? used - official.used : null;
   $('notes').textContent = 'Daily figures are summed from per-turn usage records in ~/.kiro/sessions (local time). ' +
