@@ -29,4 +29,4 @@ Only credit amounts, timestamps and session folder IDs are read. Prompts, code a
 - **Port in use:** set the `PORT` environment variable to another number.
 
 ---
-Made with ❤️ from Navigate360
+<p align="center">Made with ❤️ from Navigate360</p>
