@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Kiro Usage Monitor</title>
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   :root { --bg:#0f1115; --card:#181b22; --line:#2a2f3a; --text:#e6e8ee; --mute:#8b93a5;
@@ -48,6 +49,10 @@
 <script src="data/data.js"></script>
 <script>
 const D = window.KIRO_DATA;
+if (!D) {
+  document.body.innerHTML = '<h1>No data yet</h1><p class="sub">Start the monitor with <code>node serve.js</code> (or run <code>node collect.js</code> once), then reload this page.</p>';
+  throw new Error('data/data.js not found');
+}
 const $ = id => document.getElementById(id);
 const fmt = (n, d = 1) => n.toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d });
 const pad = n => String(n).padStart(2, '0');
@@ -127,7 +132,8 @@ function render() {
       return `<tr class="${d.weekend ? 'we' : ''} ${miss ? 'miss' : ''} ${d.future ? 'future' : ''}"><td>${d.k}</td><td>${name}</td><td>${d.future ? '' : d.turns}</td><td>${d.future ? '' : fmt(d.c)}</td><td>${d.future ? '' : fmt(d.cum)}</td><td>${st}</td></tr>`;
     }).join('');
   const gap = official ? used - official.used : null;
-  $('notes').textContent = 'Daily figures are summed from per-turn usage records in ~/.kiro/sessions (local time). ' +
+  const empty = D.turns.length === 0 ? 'No Kiro usage records were found on this machine (looked in ~/.kiro/sessions). Use Kiro, then reload. ' : '';
+  $('notes').textContent = empty + 'Daily figures are summed from per-turn usage records in ~/.kiro/sessions (local time). ' +
     (gap !== null ? `Difference from the official total at its last snapshot: ${fmt(gap)} credits (turns logged after that snapshot, or work Kiro did not record locally).` : '');
 }
 

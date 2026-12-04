@@ -1,0 +1,12 @@
+{
+  "name": "kiro-usage-monitor",
+  "version": "1.0.0",
+  "description": "Local dashboard of Kiro credit usage per day against an even weekday pace",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": { "node": ">=18.17" },
+  "scripts": {
+    "start": "node serve.js",
+    "collect": "node collect.js"
+  }
+}
