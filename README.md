@@ -11,6 +11,9 @@ Every page reload re-reads your own Kiro files, so each person sees only their o
 
 ## Data sources
 - `~/.kiro/sessions/*/*/messages.jsonl`: per-turn credits with timestamps (daily totals).
-- `%APPDATA%\Kiro\logs\**\q-client.log`: official monthly total, limit and reset date (Windows only for now).
+- `q-client.log` files under the Kiro logs folder: official monthly total, limit and reset date.
+  - Windows: `%APPDATA%\Kiro\logs`
+  - macOS: `~/Library/Application Support/Kiro/logs`
+  - Linux: `~/.config/Kiro/logs` (or `$XDG_CONFIG_HOME/Kiro/logs`)
 
 Generated data is kept in `data/` (git-ignored) and merged on each run, so history survives Kiro deleting old logs.

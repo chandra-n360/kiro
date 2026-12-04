@@ -3,7 +3,7 @@
 //
 // Sources:
 //  1. ~/.kiro/sessions/*/sess_*/messages.jsonl  -> one "usage_summary" line per prompt turn (credits + timestamp)
-//  2. %APPDATA%/Kiro/logs/**/q-client.log       -> GetUsageLimitsCommand snapshots (official monthly total, limit, reset)
+//  2. <Kiro user-data dir>/logs/**/q-client.log -> GetUsageLimitsCommand snapshots (official monthly total, limit, reset)
 // Results are merged into data/usage.json so history survives Kiro deleting old sessions/logs.
 
 const fs = require('fs');
@@ -11,7 +11,12 @@ const path = require('path');
 const os = require('os');
 
 const SESSIONS = path.join(os.homedir(), '.kiro', 'sessions');
-const LOGS = path.join(process.env.APPDATA || '', 'Kiro', 'logs');
+// Kiro is a VS Code fork, so its logs live in the per-OS user-data dir.
+const USER_DATA =
+  process.platform === 'win32' ? path.join(process.env.APPDATA || '', 'Kiro')
+  : process.platform === 'darwin' ? path.join(os.homedir(), 'Library', 'Application Support', 'Kiro')
+  : path.join(process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config'), 'Kiro');
+const LOGS = path.join(USER_DATA, 'logs');
 const OUT_DIR = path.join(__dirname, 'data');
 const STORE = path.join(OUT_DIR, 'usage.json');
 
