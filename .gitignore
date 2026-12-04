@@ -1,0 +1,10 @@
+# Personal usage data (generated locally, never commit)
+data/
+
+# Tooling / OS noise
+.playwright-mcp/
+node_modules/
+.env
+*.log
+.DS_Store
+Thumbs.db
